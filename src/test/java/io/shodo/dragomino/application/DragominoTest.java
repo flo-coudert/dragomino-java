@@ -88,7 +88,7 @@ class DragominoTest {
     }
 
     @Test
-    void le_resume_liste_chaque_joueur_avec_sa_domino_de_depart() {
+    void le_resume_liste_chaque_joueur_avec_son_domino_de_depart() {
         var resume = Dragomino.resume(Dragomino.initialiser("Alice", "Bob"));
 
         assertThat(resume)

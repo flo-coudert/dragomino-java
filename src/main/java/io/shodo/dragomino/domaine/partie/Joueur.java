@@ -1,6 +1,6 @@
 package io.shodo.dragomino.domaine.partie;
 
-import io.shodo.dragomino.domaine.common.Plateau;
+import io.shodo.dragomino.domaine.plateau.Plateau;
 import io.shodo.dragomino.domaine.personne.Personne;
 
 import java.util.Objects;

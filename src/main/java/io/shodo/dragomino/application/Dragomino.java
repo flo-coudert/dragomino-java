@@ -3,7 +3,7 @@ package io.shodo.dragomino.application;
 import io.shodo.dragomino.domaine.partie.Joueur;
 import io.shodo.dragomino.domaine.partie.Partie;
 import io.shodo.dragomino.domaine.personne.Personne;
-import io.shodo.dragomino.domaine.common.Tuile;
+import io.shodo.dragomino.domaine.common.Domino;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -83,11 +83,11 @@ public final class Dragomino {
     }
 
     private static String decrire(Joueur joueur) {
-        var tuiles = joueur.plateau().tuiles().stream().map(Dragomino::decrire).collect(Collectors.joining(", "));
-        return "- %s : %s".formatted(joueur.personne().nom(), tuiles);
+        var dominos = joueur.plateau().dominos().stream().map(Dragomino::decrire).collect(Collectors.joining(", "));
+        return "- %s : %s".formatted(joueur.personne().nom(), dominos);
     }
 
-    private static String decrire(Tuile tuile) {
-        return tuile.premier() + "/" + tuile.second();
+    private static String decrire(Domino domino) {
+        return domino.premier() + "/" + domino.second();
     }
 }

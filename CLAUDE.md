@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Dragomino board game core: a minimal DDD foundation, plain Java 25, no framework. Code, identifiers, exception messages and docs are in **French** (`Partie`, `Joueur`, `Tuile`, `Plateau`, `Paysage`); keep new code in French to match. Package root: `io.shodo.dragomino`.
+Dragomino board game core: a minimal DDD foundation, plain Java 25, no framework. Code, identifiers, exception messages and docs are in **French** (`Partie`, `Joueur`, `Domino`, `Plateau`, `Terrain`); keep new code in French to match. Package root: `io.shodo.dragomino`.
 
 ## Commands
 
@@ -26,7 +26,7 @@ Environment gotchas (recorded in `docs/plans/2026-11-10-socle-ddd-dragomino.md`)
 Two layers, no dependency from `domaine` to `application`:
 
 - `domaine/` holds the business rules.
-  - `common/`: `Paysage` (enum: DESERT, VOLCAN, PRAIRIE), `Tuile` (record of two `Paysage`, with the constant `Tuile.DE_DEPART` = desert/volcan), `Plateau` (starts with only `DE_DEPART`, exposes an unmodifiable list).
+  - `common/`: `Terrain` (enum: DESERT, VOLCAN, PRAIRIE), `Domino` (record of two `Terrain`, with the constant `omino.DE_DEPART` = desert/volcan), `Plateau` (starts with only `DE_DEPART`, exposes an unmodifiable list).
   - `personne/`: `Personne` (record, non-blank name). It is the human identity.
   - `partie/`: `Joueur` is a participant, a `Personne` plus its own `Plateau`. Its constructor is private and `Joueur.pour(Personne)` always creates a fresh board. `Partie` is the aggregate. `Partie.creer(List<Personne>)` builds one `Joueur` per `Personne`.
 - `application/Dragomino` is the CLI entry point. It takes names as arguments, or prompts interactively when there are none.

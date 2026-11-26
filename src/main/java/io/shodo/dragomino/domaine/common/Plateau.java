@@ -4,9 +4,9 @@ import java.util.List;
 
 public class Plateau {
 
-    private final List<Tuile> tuiles = List.of(Tuile.DE_DEPART);
+    private final List<Domino> dominos = List.of(Domino.DE_DEPART);
 
-    public List<Tuile> tuiles() {
-        return tuiles;
+    public List<Domino> dominos() {
+        return dominos;
     }
 }

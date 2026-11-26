@@ -1,7 +1,10 @@
 package io.shodo.dragomino.domaine.common;
 
-public enum Paysage {
+public enum Terrain {
     DESERT,
     VOLCAN,
-    PRAIRIE
+    NEIGE,
+    PRAIRIE,
+    FORET,
+    ROCHER
 }

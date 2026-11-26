@@ -7,7 +7,7 @@ import static org.assertj.core.api.Assertions.assertThatNullPointerException;
 import java.util.List;
 import java.util.stream.IntStream;
 
-import io.shodo.dragomino.domaine.common.Tuile;
+import io.shodo.dragomino.domaine.common.Domino;
 import io.shodo.dragomino.domaine.personne.Personne;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -39,8 +39,8 @@ class PartieTest {
         var partie = Partie.creer(List.of(alice, bob));
 
         assertThat(partie.joueurs()).extracting(Joueur::personne).containsExactly(alice, bob);
-        assertThat(partie.joueurs()).allSatisfy(joueur -> assertThat(joueur.plateau().tuiles())
-                .containsExactly(Tuile.DE_DEPART));
+        assertThat(partie.joueurs()).allSatisfy(joueur -> assertThat(joueur.plateau().dominos())
+                .containsExactly(Domino.DE_DEPART));
         assertThat(partie.joueurDe(alice).plateau()).isNotSameAs(partie.joueurDe(bob).plateau());
     }
 

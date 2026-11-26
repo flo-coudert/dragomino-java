@@ -3,7 +3,7 @@ package io.shodo.dragomino.domaine.partie;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatNullPointerException;
 
-import io.shodo.dragomino.domaine.common.Tuile;
+import io.shodo.dragomino.domaine.common.Domino;
 import io.shodo.dragomino.domaine.personne.Personne;
 import org.junit.jupiter.api.Test;
 
@@ -18,7 +18,7 @@ class JoueurTest {
 
     @Test
     void un_joueur_demarre_avec_un_plateau_initial() {
-        assertThat(Joueur.pour(new Personne("Alice")).plateau().tuiles()).containsExactly(Tuile.DE_DEPART);
+        assertThat(Joueur.pour(new Personne("Alice")).plateau().dominos()).containsExactly(Domino.DE_DEPART);
     }
 
     @Test

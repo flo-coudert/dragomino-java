@@ -9,19 +9,169 @@ import org.junit.jupiter.api.Test;
 
 class PlateauTest {
 
+    private static final Domino PRAIRIE_VOLCAN = new Domino(Terrain.PRAIRIE, Terrain.VOLCAN);
+
     @Test
     void un_plateau_neuf_ne_contient_que_le_domino_de_depart() {
         assertThat(new Plateau().dominos()).containsExactly(Domino.DE_DEPART);
     }
 
     @Test
-    void poser_un_domino_le_place_apres_le_domino_de_depart() {
+    void le_domino_de_depart_occupe_deux_cases_cote_a_cote() {
         var plateau = new Plateau();
-        var domino = new Domino(Terrain.PRAIRIE, Terrain.VOLCAN);
 
-        plateau.poser(domino);
+        assertThat(plateau.terrainEn(new Position(0, 0))).contains(Domino.DE_DEPART.premier());
+        assertThat(plateau.terrainEn(new Position(0, 1))).contains(Domino.DE_DEPART.second());
+    }
 
-        assertThat(plateau.dominos()).containsExactly(Domino.DE_DEPART, domino);
+    @Test
+    void une_case_vide_n_a_pas_de_terrain() {
+        assertThat(new Plateau().terrainEn(new Position(3, 3))).isEmpty();
+    }
+
+    @Test
+    void poser_un_domino_sur_deux_cases_cote_a_cote_horizontales() {
+        var plateau = new Plateau();
+
+        plateau.poser(PRAIRIE_VOLCAN, new Position(0, 2), new Position(0, 3));
+
+        assertThat(plateau.terrainEn(new Position(0, 2))).contains(Terrain.PRAIRIE);
+        assertThat(plateau.terrainEn(new Position(0, 3))).contains(Terrain.VOLCAN);
+    }
+
+    @Test
+    void poser_un_domino_sur_deux_cases_l_une_sous_l_autre() {
+        var plateau = new Plateau();
+
+        plateau.poser(PRAIRIE_VOLCAN, new Position(1, 0), new Position(2, 0));
+
+        assertThat(plateau.terrainEn(new Position(1, 0))).contains(Terrain.PRAIRIE);
+        assertThat(plateau.terrainEn(new Position(2, 0))).contains(Terrain.VOLCAN);
+    }
+
+    @Test
+    void poser_un_domino_avec_le_second_terrain_a_gauche_du_premier() {
+        var plateau = new Plateau();
+
+        plateau.poser(PRAIRIE_VOLCAN, new Position(0, -1), new Position(0, -2));
+
+        assertThat(plateau.terrainEn(new Position(0, -1))).contains(Terrain.PRAIRIE);
+        assertThat(plateau.terrainEn(new Position(0, -2))).contains(Terrain.VOLCAN);
+    }
+
+    @Test
+    void poser_un_domino_avec_le_second_terrain_au_dessus_du_premier() {
+        var plateau = new Plateau();
+
+        plateau.poser(PRAIRIE_VOLCAN, new Position(-1, 0), new Position(-2, 0));
+
+        assertThat(plateau.terrainEn(new Position(-1, 0))).contains(Terrain.PRAIRIE);
+        assertThat(plateau.terrainEn(new Position(-2, 0))).contains(Terrain.VOLCAN);
+    }
+
+    @Test
+    void un_domino_pose_est_ajoute_a_la_suite_du_domino_de_depart() {
+        var plateau = new Plateau();
+
+        plateau.poser(PRAIRIE_VOLCAN, new Position(0, 2), new Position(0, 3));
+
+        assertThat(plateau.dominos()).containsExactly(Domino.DE_DEPART, PRAIRIE_VOLCAN);
+    }
+
+    @Test
+    void un_domino_peut_etre_colle_par_son_seul_second_terrain() {
+        var plateau = new Plateau();
+
+        plateau.poser(PRAIRIE_VOLCAN, new Position(0, 3), new Position(0, 2));
+
+        assertThat(plateau.terrainEn(new Position(0, 2))).contains(Terrain.VOLCAN);
+        assertThat(plateau.terrainEn(new Position(0, 3))).contains(Terrain.PRAIRIE);
+    }
+
+    @Test
+    void un_domino_non_colle_a_un_terrain_du_plateau_est_refuse() {
+        var plateau = new Plateau();
+
+        assertThatThrownBy(() -> plateau.poser(PRAIRIE_VOLCAN, new Position(5, 5), new Position(5, 6)))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThat(plateau.dominos()).containsExactly(Domino.DE_DEPART);
+        assertThat(plateau.terrainEn(new Position(5, 5))).isEmpty();
+    }
+
+    @Test
+    void un_domino_qui_ne_touche_le_plateau_que_par_une_diagonale_est_refuse() {
+        var plateau = new Plateau();
+
+        assertThatThrownBy(() -> plateau.poser(PRAIRIE_VOLCAN, new Position(1, 2), new Position(1, 3)))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void un_domino_sur_la_case_d_un_autre_domino_est_refuse() {
+        var plateau = new Plateau();
+
+        assertThatThrownBy(() -> plateau.poser(PRAIRIE_VOLCAN, new Position(0, 1), new Position(0, 2)))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThat(plateau.terrainEn(new Position(0, 1))).contains(Domino.DE_DEPART.second());
+    }
+
+    @Test
+    void un_domino_dont_le_second_terrain_chevauche_un_autre_domino_est_refuse() {
+        var plateau = new Plateau();
+
+        assertThatThrownBy(() -> plateau.poser(PRAIRIE_VOLCAN, new Position(0, 2), new Position(0, 1)))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThat(plateau.terrainEn(new Position(0, 2))).isEmpty();
+    }
+
+    @Test
+    void les_deux_terrains_d_un_domino_sur_la_meme_case_sont_refuses() {
+        var plateau = new Plateau();
+
+        assertThatThrownBy(() -> plateau.poser(PRAIRIE_VOLCAN, new Position(0, 2), new Position(0, 2)))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThat(plateau.dominos()).containsExactly(Domino.DE_DEPART);
+    }
+
+    @Test
+    void les_deux_terrains_d_un_domino_en_diagonale_sont_refuses() {
+        var plateau = new Plateau();
+
+        assertThatThrownBy(() -> plateau.poser(PRAIRIE_VOLCAN, new Position(0, 2), new Position(1, 3)))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThat(plateau.terrainEn(new Position(0, 2))).isEmpty();
+        assertThat(plateau.terrainEn(new Position(1, 3))).isEmpty();
+    }
+
+    @Test
+    void les_deux_terrains_d_un_domino_separes_par_une_case_sont_refuses() {
+        var plateau = new Plateau();
+
+        assertThatThrownBy(() -> plateau.poser(PRAIRIE_VOLCAN, new Position(0, 2), new Position(0, 4)))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThat(plateau.terrainEn(new Position(0, 2))).isEmpty();
+        assertThat(plateau.terrainEn(new Position(0, 4))).isEmpty();
+    }
+
+    @Test
+    void les_deux_terrains_d_un_domino_trop_eloignes_sont_refuses() {
+        var plateau = new Plateau();
+
+        assertThatThrownBy(() -> plateau.poser(PRAIRIE_VOLCAN, new Position(0, 2), new Position(5, 5)))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void poser_sans_domino_ou_sans_position_est_refuse() {
+        var plateau = new Plateau();
+
+        assertThatThrownBy(() -> plateau.poser(null, new Position(0, 2), new Position(0, 3)))
+                .isInstanceOf(NullPointerException.class);
+        assertThatThrownBy(() -> plateau.poser(PRAIRIE_VOLCAN, null, new Position(0, 3)))
+                .isInstanceOf(NullPointerException.class);
+        assertThatThrownBy(() -> plateau.poser(PRAIRIE_VOLCAN, new Position(0, 2), null))
+                .isInstanceOf(NullPointerException.class);
+        assertThat(plateau.dominos()).containsExactly(Domino.DE_DEPART);
     }
 
     @Test
@@ -29,19 +179,12 @@ class PlateauTest {
         var plateau = new Plateau();
         assertThat(plateau.dominos()).isNotEmpty();
 
-        plateau.poser(new Domino(Terrain.PRAIRIE, Terrain.VOLCAN));
+        plateau.poser(PRAIRIE_VOLCAN, new Position(0, 2), new Position(0, 3));
         assertThat(plateau.dominos()).isNotEmpty();
 
-        assertThatThrownBy(() -> plateau.poser(null)).isInstanceOf(NullPointerException.class);
+        assertThatThrownBy(() -> plateau.poser(PRAIRIE_VOLCAN, new Position(9, 9), new Position(9, 10)))
+                .isInstanceOf(IllegalArgumentException.class);
         assertThat(plateau.dominos()).isNotEmpty();
-    }
-
-    @Test
-    void poser_un_domino_nul_est_refuse() {
-        var plateau = new Plateau();
-
-        assertThatThrownBy(() -> plateau.poser(null)).isInstanceOf(NullPointerException.class);
-        assertThat(plateau.dominos()).containsExactly(Domino.DE_DEPART);
     }
 
     @Test

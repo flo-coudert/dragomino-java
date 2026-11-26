@@ -93,7 +93,7 @@ class DragominoTest {
 
         assertThat(resume)
                 .contains("2 joueurs")
-                .contains("Alice : DESERT/VOLCAN")
-                .contains("Bob : DESERT/VOLCAN");
+                .contains("Alice : DESERT/NEIGE")
+                .contains("Bob : DESERT/NEIGE");
     }
 }

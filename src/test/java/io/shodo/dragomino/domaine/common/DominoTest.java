@@ -36,7 +36,7 @@ class DominoTest {
     }
 
     @Test
-    void la_domino_de_depart_a_toujours_les_paysages_desert_et_volcan() {
-        assertThat(Domino.DE_DEPART).isEqualTo(new Domino(Terrain.DESERT, Terrain.VOLCAN));
+    void la_domino_de_depart_a_toujours_les_paysages_desert_et_neige() {
+        assertThat(Domino.DE_DEPART).isEqualTo(new Domino(Terrain.DESERT, Terrain.NEIGE));
     }
 }

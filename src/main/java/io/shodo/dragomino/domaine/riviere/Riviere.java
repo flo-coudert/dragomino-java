@@ -23,6 +23,10 @@ public class Riviere {
         this.dominos.addAll(dominos);
     }
 
+    public void vider() {
+        dominos.clear();
+    }
+
     public Domino choisirUnDomino(Domino domino) {
         if (dominos.isEmpty()) {
             throw new IllegalStateException("La rivière est vide");

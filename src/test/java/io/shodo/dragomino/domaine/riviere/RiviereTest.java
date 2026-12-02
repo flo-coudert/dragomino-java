@@ -88,4 +88,15 @@ public class RiviereTest {
                 .isInstanceOf(IllegalArgumentException.class);
         assertThat(riviere.getDominos()).hasSize(4);
     }
+
+    @Test
+    public void vider_la_riviere_jette_tous_les_dominos_restants() {
+        Riviere riviere = new Riviere();
+        riviere.remplirRiviere(List.of(new Domino(Terrain.DESERT, Terrain.PRAIRIE), new Domino(Terrain.DESERT, Terrain.VOLCAN),
+                new Domino(Terrain.PRAIRIE, Terrain.PRAIRIE), new Domino(Terrain.VOLCAN, Terrain.VOLCAN)));
+
+        riviere.vider();
+
+        assertThat(riviere.getDominos()).isEmpty();
+    }
 }

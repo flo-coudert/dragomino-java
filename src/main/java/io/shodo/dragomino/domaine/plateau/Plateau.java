@@ -26,11 +26,15 @@ public class Plateau {
         return Collections.unmodifiableList(dominos);
     }
 
+    public Map<Position, Terrain> terrains() {
+        return Collections.unmodifiableMap(grille);
+    }
+
     public Optional<Terrain> terrainEn(Position position) {
         return Optional.ofNullable(grille.get(position));
     }
 
-    public void poser(Domino domino, Position positionDuPremier, Position positionDuSecond) {
+    public List<Connexion> poser(Domino domino, Position positionDuPremier, Position positionDuSecond) {
         Objects.requireNonNull(domino, "Le domino à poser est obligatoire");
         Objects.requireNonNull(positionDuPremier, "La position du premier terrain est obligatoire");
         Objects.requireNonNull(positionDuSecond, "La position du second terrain est obligatoire");
@@ -43,9 +47,20 @@ public class Plateau {
         if (!estColleAuPlateau(positionDuPremier) && !estColleAuPlateau(positionDuSecond)) {
             throw new IllegalArgumentException("Un domino doit être collé à un terrain du plateau");
         }
+        var connexions = new ArrayList<Connexion>();
+        connexions.addAll(connexionsDe(domino.premier(), positionDuPremier));
+        connexions.addAll(connexionsDe(domino.second(), positionDuSecond));
         dominos.add(domino);
         grille.put(positionDuPremier, domino.premier());
         grille.put(positionDuSecond, domino.second());
+        return connexions;
+    }
+
+    private List<Connexion> connexionsDe(Terrain terrain, Position position) {
+        return position.voisines().stream()
+                .filter(voisine -> terrainEn(voisine).filter(terrain::equals).isPresent())
+                .map(voisine -> new Connexion(terrain))
+                .toList();
     }
 
     private boolean estOccupee(Position position) {

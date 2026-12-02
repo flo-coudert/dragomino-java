@@ -1,0 +1,8 @@
+- Corriger affichage quand premier terrain du domino non collé aux dominos déjà posés
+- Corriger affichage des terrains instables (exemple : forêt, rocher)
+- Continuer pour enchainer les manches jusqu'à épuisement de la rivière
+- calculer les connexions et pioche des oeufs
+- ajouter la maman dragon et du coup changement de premier joueur
+- calcul du vainqueur en fin de partie (avec bonus maman dragon)
+- affichage des bébés dragons pour visibilité de l'avancement de la partie
+- affichage des boites d'oeufs
